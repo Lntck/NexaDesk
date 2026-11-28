@@ -1,8 +1,3 @@
-# Blue/Green demo: two complete Deployments stand side by side.
-#
-# Blue runs v1.3.1, green runs v1.4.0. Both have their own Service, so the
-# switch is one HTTPRoute change: route-blue.yaml or route-green.yaml.
-# Nothing rolls gradually, and rollback is the same single apply.
 apiVersion: v1
 kind: Service
 metadata:
