@@ -1,9 +1,3 @@
-# Shadow demo: every /api request is served by stable (v1.3.1) and a copy is
-# mirrored to shadow (v1.4.0). The mirrored response is ignored, so a broken
-# new version cannot affect user traffic. SSE and /health are not mirrored.
-#
-# Shadow copies writes, so short runs are recommended: duplicate tasks and
-# comments created by the mirror are expected.
 apiVersion: v1
 kind: Service
 metadata:

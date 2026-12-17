@@ -1,8 +1,3 @@
-# New version for the rolling update.
-#
-# The Deployment name, selector and labels stay the same as in base.yaml; only
-# the image, SERVICE_VERSION and the pod version label change. Applying this
-# file is the whole update: Kubernetes performs the rolling replacement.
 apiVersion: apps/v1
 kind: Deployment
 metadata:

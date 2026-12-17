@@ -1,5 +1,3 @@
-# Blue/Green switch: all traffic goes to the green Deployment (v1.4.0).
-# The switch is instant: one HTTPRoute update, no pod restarts.
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:

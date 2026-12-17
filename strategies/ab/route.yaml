@@ -1,10 +1,3 @@
-# A/B routing by header: x-user-group: beta -> B (v1.4.0), everything else
-# -> A (v1.3.1). The header rule comes first and is more specific, so the
-# generic /api rule catches only requests without the beta header.
-#
-# Verify (the 401 body is fine, only the response header matters):
-#   curl -si "$GW/api/v1/projects" -H 'x-user-group: beta' | grep X-Deployment
-#   curl -si "$GW/api/v1/projects"                         | grep X-Deployment
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:

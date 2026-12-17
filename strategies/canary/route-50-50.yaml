@@ -1,5 +1,3 @@
-# Canary step 2: 50% of /api traffic to stable (v1.3.1), 50% to canary
-# (v1.4.0). SSE and /health stay on stable.
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
