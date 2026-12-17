@@ -34,10 +34,16 @@ spec:
       backendRefs:
         - name: backend-shadow-stable
           port: 8000
-    - matches:
+    - name: api-read
+      matches:
         - path:
             type: PathPrefix
             value: /api
+          method: GET
+        - path:
+            type: PathPrefix
+            value: /api
+          method: HEAD
       timeouts:
         request: "30s"
       filters:
@@ -46,6 +52,22 @@ spec:
             backendRef:
               name: backend-shadow-mirror
               port: 8000
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - name: X-Deployment
+                value: shadow-stable
+      backendRefs:
+        - name: backend-shadow-stable
+          port: 8000
+    - name: api-other
+      matches:
+        - path:
+            type: PathPrefix
+            value: /api
+      timeouts:
+        request: "30s"
+      filters:
         - type: ResponseHeaderModifier
           responseHeaderModifier:
             set:
